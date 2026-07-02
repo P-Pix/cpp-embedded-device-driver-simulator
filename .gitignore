@@ -1,0 +1,10 @@
+build/
+out/
+*.log
+*.csv
+*.sock
+__pycache__/
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
