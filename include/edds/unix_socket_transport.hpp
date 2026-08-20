@@ -1,3 +1,10 @@
+/**
+ * @file unix_socket_transport.hpp
+ * @brief Déclare le transport Linux fondé sur une socket de domaine Unix.
+ *
+ * Cette implémentation adapte un flux AF_UNIX aux opérations exactes avec timeout attendues par le driver.
+ */
+
 #pragma once
 
 #include "edds/transport.hpp"
@@ -5,6 +12,13 @@
 #include <string>
 
 namespace edds {
+
+/**
+ * @brief Implémente ITransport sur une socket de domaine Unix en mode flux.
+ *
+ * Le descripteur POSIX est possédé par l’objet et fermé automatiquement. Les opérations
+ * utilisent poll() puis bouclent sur send()/recv() pour respecter le contrat exact du driver.
+ */
 
 class UnixSocketTransport final : public ITransport {
 public:

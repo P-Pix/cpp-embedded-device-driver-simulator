@@ -1,3 +1,10 @@
+/**
+ * @file format.hpp
+ * @brief Déclare les fonctions de présentation textuelle des données capteurs.
+ *
+ * Ces helpers sont destinés à la couche CLI et évitent de mélanger formatage utilisateur et logique de communication.
+ */
+
 #pragma once
 
 #include "edds/types.hpp"

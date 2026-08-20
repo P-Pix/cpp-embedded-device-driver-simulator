@@ -1,3 +1,10 @@
+/**
+ * @file errors.hpp
+ * @brief Définit la hiérarchie d’exceptions contrôlées exposée par la bibliothèque driver.
+ *
+ * Les catégories distinguent les erreurs de transport, de délai, de protocole et les statuts d’erreur renvoyés par le périphérique.
+ */
+
 #pragma once
 
 #include <cstdint>

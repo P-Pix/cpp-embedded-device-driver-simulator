@@ -1,3 +1,10 @@
+/**
+ * @file crc32.hpp
+ * @brief Déclare le calcul CRC-32 utilisé pour vérifier l’intégrité des trames binaires.
+ *
+ * Le checksum est partagé par le codec de protocole et les tests de robustesse du driver.
+ */
+
 #pragma once
 
 #include "edds/types.hpp"

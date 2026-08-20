@@ -1,3 +1,10 @@
+/**
+ * @file types.hpp
+ * @brief Définit les types métier représentant les mesures et états du périphérique.
+ *
+ * Les structures typées constituent la frontière publique du driver après décodage des payloads binaires.
+ */
+
 #pragma once
 
 #include <array>
@@ -35,6 +42,13 @@ struct ImuSample {
     std::array<double, 3> gyro_dps{};
     std::uint64_t sample_counter{};
 };
+
+/**
+ * @brief Représente une mesure GPS pouvant ne pas contenir de position valide.
+ *
+ * Les coordonnées et l’altitude utilisent std::optional afin de distinguer explicitement
+ * l’absence de fix d’une valeur numérique légitime.
+ */
 
 struct GpsFix {
     std::optional<double> latitude_deg;

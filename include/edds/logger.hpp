@@ -1,3 +1,10 @@
+/**
+ * @file logger.hpp
+ * @brief Déclare le logger global et thread-safe du driver simulé.
+ *
+ * Il fournit un seuil de verbosité commun et peut dupliquer les messages vers un fichier de diagnostic.
+ */
+
 #pragma once
 
 #include <fstream>
@@ -15,6 +22,13 @@ enum class LogLevel {
     Error,
     Off
 };
+
+/**
+ * @brief Centralise les diagnostics du driver avec synchronisation entre threads.
+ *
+ * Le singleton protège par mutex le niveau et les sorties afin qu’une transaction concurrente
+ * ne produise pas de lignes de log partiellement entrelacées.
+ */
 
 class Logger final {
 public:

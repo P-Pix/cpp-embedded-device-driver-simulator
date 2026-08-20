@@ -1,3 +1,10 @@
+/**
+ * @file format.cpp
+ * @brief Implémente le formatage lisible des mesures et états du périphérique.
+ *
+ * La logique reste séparée du protocole afin de ne pas introduire de dépendance de présentation dans le driver.
+ */
+
 #include "edds/format.hpp"
 
 #include <iomanip>

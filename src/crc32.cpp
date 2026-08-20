@@ -1,3 +1,10 @@
+/**
+ * @file crc32.cpp
+ * @brief Implémente le calcul CRC-32 du protocole EDDS.
+ *
+ * Le calcul est déterministe et ne dépend d’aucun état global mutable.
+ */
+
 #include "edds/crc32.hpp"
 
 #include <array>

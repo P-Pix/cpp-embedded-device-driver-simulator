@@ -1,3 +1,10 @@
+/**
+ * @file edds_cli.cpp
+ * @brief Implémente le client en ligne de commande du driver EDDS.
+ *
+ * La CLI configure le transport, le logger et la politique de retry puis expose les lectures du périphérique sous forme textuelle.
+ */
+
 #include "edds/device_driver.hpp"
 #include "edds/format.hpp"
 #include "edds/logger.hpp"

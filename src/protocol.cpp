@@ -1,3 +1,10 @@
+/**
+ * @file protocol.cpp
+ * @brief Implémente l’encodage, le décodage et les validations du protocole EDDS.
+ *
+ * Le décodage refuse les trames incohérentes avant que leurs champs ou payloads ne soient interprétés par le driver.
+ */
+
 #include "edds/protocol.hpp"
 
 #include "edds/crc32.hpp"
@@ -180,6 +187,17 @@ std::uint16_t ProtocolCodec::payload_length_from_header(const Bytes& header) {
     }
     return payload_length;
 }
+
+/**
+ * @brief Valide les champs structurels et le CRC puis construit la Frame logique.
+ *
+ * Le code traite les octets reçus comme non fiables : la taille, les identifiants d’énumération
+ * et l’intégrité sont contrôlés avant que le payload soit exposé à la couche driver.
+ * @param header Entête de taille fixe déjà reçu.
+ * @param payload_and_crc Payload suivi de son CRC wire.
+ * @return Trame logique validée.
+ * @throws ProtocolError Si un invariant du protocole n’est pas respecté.
+ */
 
 Frame ProtocolCodec::decode_from_parts(const Bytes& header, const Bytes& payload_and_crc) {
     const auto payload_length = payload_length_from_header(header);

@@ -1,3 +1,10 @@
+/**
+ * @file logger.cpp
+ * @brief Implémente le logger synchronisé utilisé par la bibliothèque et la CLI.
+ *
+ * Les écritures console et fichier sont sérialisées pour éviter l’entrelacement des messages concurrents.
+ */
+
 #include "edds/logger.hpp"
 
 #include <chrono>

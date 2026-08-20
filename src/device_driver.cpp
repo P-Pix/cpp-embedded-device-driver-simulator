@@ -1,3 +1,10 @@
+/**
+ * @file device_driver.cpp
+ * @brief Implémente l’orchestration des commandes et la politique de robustesse du driver.
+ *
+ * Ce fichier traduit les réponses binaires en types métier et applique les retries sur les fautes de communication explicitement récupérables.
+ */
+
 #include "edds/device_driver.hpp"
 
 #include "edds/errors.hpp"
@@ -62,6 +69,15 @@ std::uint16_t DeviceDriver::allocate_sequence() noexcept {
     return value;
 }
 
+/**
+ * @brief Reconstitue une trame réponse en lisant d’abord l’entête puis la longueur annoncée.
+ *
+ * La taille de payload est validée par ProtocolCodec avant de demander le reste du flux, ce qui
+ * évite qu’une longueur non bornée issue du pair pilote directement une allocation.
+ * @return Trame entièrement décodée et validée.
+ * @throws DriverError En cas d’I/O incomplète ou de trame invalide.
+ */
+
 Frame DeviceDriver::receive_frame() {
     auto header = transport_->read_exact(ProtocolCodec::HeaderSize, config_.request_timeout);
     const auto payload_length = ProtocolCodec::payload_length_from_header(header);
@@ -69,6 +85,19 @@ Frame DeviceDriver::receive_frame() {
                                        config_.request_timeout);
     return ProtocolCodec::decode_from_parts(header, body);
 }
+
+/**
+ * @brief Exécute une transaction protocolaire complète avec politique de retry bornée.
+ *
+ * La requête conserve le même numéro de séquence pendant toutes les tentatives. Les timeouts,
+ * erreurs de protocole et réponses BUSY sont traités comme récupérables jusqu’à épuisement de
+ * la configuration ; les autres statuts périphérique sont remontés immédiatement.
+ *
+ * @param command Commande EDDS à envoyer.
+ * @param payload Payload déjà sérialisé selon la commande.
+ * @return Réponse validée correspondant à la commande et à la séquence émises.
+ * @throws DriverError Lorsque la transaction ne peut pas aboutir dans la politique configurée.
+ */
 
 Frame DeviceDriver::transact(Command command, const Bytes& payload) {
     std::lock_guard<std::mutex> lock(mutex_);

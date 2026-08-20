@@ -1,3 +1,10 @@
+/**
+ * @file unix_socket_transport.cpp
+ * @brief Implémente les I/O exactes sur socket de domaine Unix avec timeout.
+ *
+ * La ressource système est gérée en RAII et les appels poll/send/recv sont convertis en erreurs de transport explicites.
+ */
+
 #include "edds/unix_socket_transport.hpp"
 
 #include "edds/errors.hpp"
@@ -134,6 +141,15 @@ void UnixSocketTransport::wait_for_writable(std::chrono::milliseconds timeout) c
         }
     }
 }
+
+/**
+ * @brief Écrit toute la trame malgré les écritures partielles possibles d’une socket stream.
+ *
+ * MSG_NOSIGNAL est utilisé lorsqu’il est disponible afin qu’une fermeture distante soit traitée
+ * comme une erreur C++ plutôt que comme un SIGPIPE terminant le processus.
+ * @param bytes Données à transmettre.
+ * @param timeout Timeout appliqué aux attentes de disponibilité en écriture.
+ */
 
 void UnixSocketTransport::write_exact(const Bytes& bytes, std::chrono::milliseconds timeout) {
     std::size_t offset = 0;
