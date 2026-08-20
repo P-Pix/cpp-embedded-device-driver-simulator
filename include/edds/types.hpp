@@ -49,7 +49,6 @@ struct ImuSample {
  * Les coordonnées et l’altitude utilisent std::optional afin de distinguer explicitement
  * l’absence de fix d’une valeur numérique légitime.
  */
-
 struct GpsFix {
     std::optional<double> latitude_deg;
     std::optional<double> longitude_deg;

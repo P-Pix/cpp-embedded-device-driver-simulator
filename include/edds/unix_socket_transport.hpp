@@ -19,24 +19,23 @@ namespace edds {
  * Le descripteur POSIX est possédé par l’objet et fermé automatiquement. Les opérations
  * utilisent poll() puis bouclent sur send()/recv() pour respecter le contrat exact du driver.
  */
-
 class UnixSocketTransport final : public ITransport {
-public:
+  public:
     explicit UnixSocketTransport(std::string socket_path);
     ~UnixSocketTransport() override;
 
-    UnixSocketTransport(const UnixSocketTransport&) = delete;
-    UnixSocketTransport& operator=(const UnixSocketTransport&) = delete;
-    UnixSocketTransport(UnixSocketTransport&& other) noexcept;
-    UnixSocketTransport& operator=(UnixSocketTransport&& other) noexcept;
+    UnixSocketTransport(const UnixSocketTransport &) = delete;
+    UnixSocketTransport &operator=(const UnixSocketTransport &) = delete;
+    UnixSocketTransport(UnixSocketTransport &&other) noexcept;
+    UnixSocketTransport &operator=(UnixSocketTransport &&other) noexcept;
 
     void connect() override;
     void close() noexcept override;
-    void write_exact(const Bytes& bytes, std::chrono::milliseconds timeout) override;
+    void write_exact(const Bytes &bytes, std::chrono::milliseconds timeout) override;
     [[nodiscard]] Bytes read_exact(std::size_t size, std::chrono::milliseconds timeout) override;
     [[nodiscard]] bool is_open() const noexcept override;
 
-private:
+  private:
     std::string socket_path_;
     int fd_{-1};
 
